@@ -206,6 +206,18 @@ R CMD check r/
 # or in R: devtools::test("r/")
 ```
 
+### Download Public Time Series Data
+```bash
+cd /Users/alvaroaguado/repos/general-tests-repo
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python pipelines/download_public_timeseries.py
+```
+
+This pipeline writes raw files into `data/raw/` and updates a manifest at
+`data/raw/public_timeseries_manifest.json`.
+
 ---
 
 ## Best Practices

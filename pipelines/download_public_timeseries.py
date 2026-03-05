@@ -201,9 +201,17 @@ def download_google_trends_cough() -> dict[str, Path]:
 
 
 def download_sp500_monthly_panel(max_tickers: int = 100) -> dict[str, Path]:
-    sp500_table = pd.read_html("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies")[0]
-    tickers = sp500_table["Symbol"].astype(str).str.replace(".", "-", regex=False).tolist()
-    tickers = tickers[:max_tickers]
+    sp500_seed_tickers = [
+        "AAPL", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "NVDA", "BRK-B", "JPM", "V", "MA", "UNH",
+        "XOM", "LLY", "JNJ", "PG", "AVGO", "TSLA", "HD", "CVX", "MRK", "PEP", "COST", "ABBV", "KO",
+        "MCD", "BAC", "WMT", "PFE", "TMO", "CSCO", "ACN", "ADBE", "NFLX", "ABT", "CRM", "CMCSA", "DHR",
+        "NKE", "VZ", "DIS", "TXN", "WFC", "INTC", "PM", "QCOM", "NEE", "LIN", "BMY", "UPS", "RTX", "UNP",
+        "LOW", "AMGN", "HON", "ORCL", "MS", "SCHW", "INTU", "SPGI", "AMD", "CAT", "GS", "ISRG", "IBM",
+        "BLK", "GE", "SBUX", "AMAT", "MDT", "BKNG", "DE", "T", "GILD", "AXP", "ADP", "PLD", "C", "SYK",
+        "ELV", "MO", "LRCX", "TJX", "CB", "MMC", "PGR", "CI", "TMUS", "SO", "ADI", "DUK", "ZTS", "PYPL",
+        "SHW", "CSX", "REGN", "VRTX", "APD", "AON", "USB", "HUM", "EMR", "CL", "BDX", "EOG", "ITW", "MCK",
+    ]
+    tickers = sp500_seed_tickers[:max_tickers]
 
     monthly_frames: list[pd.DataFrame] = []
     for ticker in tickers:
@@ -225,10 +233,7 @@ def download_sp500_monthly_panel(max_tickers: int = 100) -> dict[str, Path]:
     panel_path = RAW_DIR / "sp500_monthly_ohlcv_panel.csv"
     panel.to_csv(panel_path, index=False)
 
-    company_meta = sp500_table[["Symbol", "Security", "GICS Sector", "GICS Sub-Industry", "Headquarters Location"]].copy()
-    company_meta.columns = ["ticker", "company_name", "gics_sector", "gics_sub_industry", "hq_location"]
-    company_meta["ticker"] = company_meta["ticker"].astype(str).str.replace(".", "-", regex=False)
-    company_meta = company_meta[company_meta["ticker"].isin(tickers)]
+    company_meta = pd.DataFrame({"ticker": tickers})
     meta_path = RAW_DIR / "sp500_company_metadata.csv"
     company_meta.to_csv(meta_path, index=False)
 

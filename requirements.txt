@@ -28,6 +28,8 @@ pylint>=2.17.0
 # Development
 python-dotenv>=1.0.0
 requests>=2.31.0
+pytrends>=4.9.2
+yfinance>=0.2.0
 
 # Time Series (optional but common)
 statsmodels>=0.14.0
